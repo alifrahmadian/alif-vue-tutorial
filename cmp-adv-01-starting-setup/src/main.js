@@ -1,9 +1,9 @@
 import { createApp } from "vue";
 
 import App from "./App.vue";
-// import TheHeader from './components/TheHeader.vue';
-import BaseBadge from "./components/UI/BaseBadge.vue/index.js";
-import BaseCard from "./components/UI/BaseCard.vue/index.js";
+// import TheHeader from './components/layout/TheHeader.vue';
+import BaseBadge from "./components/UI/BaseBadge.vue";
+import BaseCard from "./components/UI/BaseCard.vue";
 
 const app = createApp(App);
 

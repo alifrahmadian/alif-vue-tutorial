@@ -2,7 +2,7 @@
 
 This repository tracks my progress through Maximilian Schwarzmüller’s Vue.js course. It contains code-along examples, my assignment solutions, and the Monster Slayer course project. [View the course on Udemy](https://www.udemy.com/course/vuejs-2-the-complete-guide/)
 
-**Course in progress.** I’m working through Module 9. My latest exercise switches between Active Goals and Manage Goals with a dynamic component and uses `<KeepAlive>` to preserve the text I entered when I switch back.
+**Course in progress.** In Module 9, I added an error dialog for empty goal input, rendered it with Vue’s `<Teleport>`, and organized shared UI and layout components into separate folders.
 
 ## What I Learned by Module
 
@@ -40,7 +40,9 @@ I kept the friends list in the parent component, passed contact details down as 
 
 ### 9. Advanced Components
 
-I registered shared components globally and view-specific components locally. I built a card with scoped styles and slots for its header and body, then used a scoped slot to expose each goal to its parent template. In the latest exercise, `<component :is="selectedComponent">` picks the active view and `<KeepAlive>` preserves the Manage Goals input between visits.
+I registered shared components globally and view-specific components locally. I built a card with scoped styles and slots for its header and body, then used a scoped slot to expose each goal to its parent template. In the goals exercise, `<component :is="selectedComponent">` picks the active view and `<KeepAlive>` preserves the Manage Goals input between visits.
+
+In Manage Goals, I read the input through a template ref when the user clicks **Set Goal**. An empty value opens an `ErrorAlert` dialog. `<Teleport to="body">` renders the dialog under the page body while Manage Goals still controls when it opens and closes. I also grouped `BaseBadge` and `BaseCard` in `components/UI/` and moved `TheHeader` into `components/layout/`.
 
 ## What I’ve Practiced So Far
 
@@ -62,7 +64,7 @@ I registered shared components globally and view-specific components locally. I 
 | `vue-first-app` | Vite, single-file components, props, and custom events | I split the friends app into a contact card and a form. Both emit events so the parent can add, favorite, and delete contacts. |
 | `cmp-communication-assignment-problem` | Communication between sibling components | I had the form emit a name and age to their shared parent, which passed the updated values to the profile component as props. |
 | `cmp-communication-08-a-potential-problem-starting-setup` | Dependency injection with `provide` and `inject` | I provided a topic list and a selection method from the root so a nested topic card could change which explanation was displayed. |
-| `cmp-adv-01-starting-setup` | Component registration, scoped styles, slots, and dynamic components | I reused a card layout with different content and kept unfinished input when switching between goal views. |
+| `cmp-adv-01-starting-setup` | Component registration and organization, scoped styles, slots, dynamic components, and Teleport | I reused a card through slots, preserved input between goal views, and used a slot to give the teleported error dialog its message and dismiss button. |
 
 ## Running the Examples
 
@@ -81,3 +83,5 @@ npm run dev
 ```
 
 Open the local URL printed by Vite. To run a different Vite exercise, use its folder in the `cd` command.
+
+To try the Module 9 dialog, select **Manage Goals**, leave the input empty, and click **Set Goal**. Click **Okay** to dismiss the alert.
