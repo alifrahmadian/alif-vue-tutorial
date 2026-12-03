@@ -7,7 +7,8 @@
           >Load Submitted Experiences</base-button
         >
       </div>
-      <ul>
+      <p v-if="isLoading">Loading...</p>
+      <ul v-else>
         <survey-result
           v-for="result in results"
           :key="result.id"
@@ -29,10 +30,12 @@ export default {
   data() {
     return {
       results: [],
+      isLoading: false,
     };
   },
   methods: {
     loadExperiences() {
+      this.isLoading = true;
       fetch(
         "https://alif-vue-http-tutorial-default-rtdb.asia-southeast1.firebasedatabase.app/surveys.json",
         {
@@ -46,6 +49,7 @@ export default {
         })
         .then((data) => {
           const results = [];
+          this.isLoading = false;
 
           for (const id in data) {
             results.push({
