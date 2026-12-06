@@ -20,9 +20,14 @@ export default {
   inject: ["users"],
   methods: {
     confirmInput() {
-      this.$router.push('/teams');
+      this.$router.push("/teams");
       // this.$router.forward()
     },
+  },
+  beforeRouteEnter(to, from, next) {
+    console.log("UsersList Component beforeRouteEnter");
+    console.log(to, from);
+    next();
   },
 };
 </script>
