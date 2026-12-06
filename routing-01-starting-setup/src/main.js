@@ -65,6 +65,12 @@ router.beforeEach(function (to, from, next) {
   //   }
 });
 
+router.afterEach(function (to, from) {
+    // sending analytics data to server (logging every navigation action)
+    console.log('Global afterEach')
+    console.log(to, from);
+});
+
 const app = createApp(App);
 
 app.use(router);
