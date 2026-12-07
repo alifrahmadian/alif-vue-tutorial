@@ -16,6 +16,7 @@ const router = createRouter({
     {
       name: "teams",
       path: "/teams",
+      meta: { needsAuth: true },
       components: { default: TeamsList, footer: TeamsFooter },
       children: [
         {
@@ -58,6 +59,13 @@ router.beforeEach(function (to, from, next) {
   console.log(to, from);
   next();
 
+  if (to.meta.needsAuth) {
+    console.log("Needs auth!");
+    next();
+  } else {
+    next();
+  }
+
   //   if (to.name === "team-members") {
   //     next();
   //   } else {
@@ -66,9 +74,9 @@ router.beforeEach(function (to, from, next) {
 });
 
 router.afterEach(function (to, from) {
-    // sending analytics data to server (logging every navigation action)
-    console.log('Global afterEach')
-    console.log(to, from);
+  // sending analytics data to server (logging every navigation action)
+  console.log("Global afterEach");
+  console.log(to, from);
 });
 
 const app = createApp(App);
